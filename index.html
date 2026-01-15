@@ -36,7 +36,7 @@
     ul li::before {
       content: "✔️";
       margin-right: 0.5rem;
-      color: #FFA733;
+color: #FFA733;
     }
     ul li {
       margin-bottom: 1rem;
@@ -45,7 +45,7 @@
     img {
       max-width: 100%;
       border-radius: 8px;
-margin: 1.5rem 0;
+      margin: 1.5rem 0;
     }
     .cta-button {
       background-color: #FFA733;
@@ -62,10 +62,28 @@ margin: 1.5rem 0;
     .cta-button:hover {
       background-color: #ff8f00;
     }
+    .urgency {
+      margin-top: 2rem;
+      font-size: 1.1rem;
+      color: #FFA733;
+    }
+    .counter {
+      font-size: 1.2rem;
+      margin-top: 0.5rem;
+    }
+    .testimonial, .guarantee, .faq {
+      text-align: left;
+      margin-top: 2.5rem;
+    }
+    .testimonial p, .guarantee p, .faq p {
+      color: #ccc;
+      margin-bottom: 1rem;
+    }
     footer {
       margin-top: 3rem;
       font-size: 0.8rem;
       color: #666;
+      text-align: center;
     }
   </style>
 </head>
@@ -73,23 +91,65 @@ margin: 1.5rem 0;
   <div class="container">
     <h1>Relieve Pain Naturally with ArcticBlast™</h1>
     <p>Fast-acting pain relief drops that target the root of pain without harmful side effects.</p>
-
-    <img src="https://www.arcticblast.com/images/arctic-blast-bottle.png" alt="ArcticBlast Bottle" />
+<img src="https://www.arcticblast.com/images/arctic-blast-bottle.png" alt="ArcticBlast Bottle" />
 
     <ul>
       <li>Soothes joints, muscles, and nerve pain in minutes</li>
       <li>Natural formula with FDA-approved ingredients</li>
-      <li>No pills, no injections – easy topical application</li>
-      <li>Backed by thousands of satisfied customers</li>
+      <li>100% money-back for 60 days</li>
+      <li>Application without pills or injections</li>
+      <li>Thousands of satisfied users worldwide</li>
     </ul>
 
-    <a class="cta-button" href="https://hop.clickbank.net/?affiliate=SEUUSUARIO&vendor=arcticblast" target="_blank">
-      Get ArcticBlast Now
-    </a>
+    <a class="cta-button" href="https://hop.clickbank.net/?affiliate=SEUUSUARIO&vendor=arcticblast" target="_blank">Get ArcticBlast Now</a>
+
+    <div class="urgency">
+      <p>⏳ This offer ends in: <span id="countdown">05:00</span></p>
+      <p class="counter">🔥 <span id="peopleCount">126</span> people are viewing this offer now</p>
+    </div>
+
+    <div class="testimonial">
+      <h2>What Users Are Saying</h2>
+      <p>"I’ve tried everything for my back pain. ArcticBlast gave me relief in under 10 minutes!" – Mark R.</p>
+      <p>"I was skeptical, but this stuff works! No side effects and quick results." – Linda K.</p>
+    </div>
+
+    <div class="guarantee">
+      <h2>100% Money-Back Guarantee</h2>
+      <p>If you're not satisfied within 60 days, you get a full refund. No questions asked.</p>
+    </div>
+
+    <div class="faq">
+      <h2>FAQ</h2>
+<p><strong>Is it safe?</strong><br>Yes! ArcticBlast uses natural ingredients and is FDA-compliant.</p>
+      <p><strong>How do I use it?</strong><br>Just apply a few drops to the affected area up to 3x a day.</p>
+      <p><strong>Is it available worldwide?</strong><br>Yes, it ships internationally.</p>
+    </div>
 
     <footer>
-© 2026 ArcticBlast™ Affiliate Page. Results may vary. This site is not a part of Google or ClickBank.  
+      © 2026 ArcticBlast™ Affiliate Page. Results may vary. This site is not a part of Google or ClickBank.
     </footer>
   </div>
+
+  <script>
+    // Countdown
+    let time = 300;
+    const countdownEl = document.getElementById('countdown');
+    setInterval(() => {
+      const minutes = Math.floor(time / 60);
+      const seconds = time % 60;
+      countdownEl.textContent = `minutes:{seconds < 10 ? '0' : ''}${seconds}`;
+      if (time > 0) time--;
+    }, 1000);
+
+    // People counter
+    const peopleEl = document.getElementById('peopleCount');
+    let people = 120 + Math.floor(Math.random() * 10);
+    setInterval(() => {
+      const variation = Math.floor(Math.random() * 3);
+      people += (Math.random() > 0.5 ? 1 : -1) * variation;
+      peopleEl.textContent = people;
+    }, 3000);
+  </script>
 </body>
 </html>

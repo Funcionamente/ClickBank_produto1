@@ -36,13 +36,13 @@
     ul li::before {
       content: "✔️";
       margin-right: 0.5rem;
-color: #FFA733;
+      color: #FFA733;
     }
     ul li {
       margin-bottom: 1rem;
       font-size: 1.05rem;
     }
-    img {
+img {
       max-width: 100%;
       border-radius: 8px;
       margin: 1.5rem 0;
@@ -91,11 +91,12 @@ color: #FFA733;
   <div class="container">
     <h1>Relieve Pain Naturally with ArcticBlast™</h1>
     <p>Fast-acting pain relief drops that target the root of pain without harmful side effects.</p>
-<img src="https://www.arcticblast.com/images/arctic-blast-bottle.png" alt="ArcticBlast Bottle" />
+
+    <img src="https://www.arcticblast.com/images/arctic-blast-bottle.png" alt="ArcticBlast Bottle" />
 
     <ul>
       <li>Soothes joints, muscles, and nerve pain in minutes</li>
-      <li>Natural formula with FDA-approved ingredients</li>
+<li>Natural formula with FDA-approved ingredients</li>
       <li>100% money-back for 60 days</li>
       <li>Application without pills or injections</li>
       <li>Thousands of satisfied users worldwide</li>
@@ -121,9 +122,9 @@ color: #FFA733;
 
     <div class="faq">
       <h2>FAQ</h2>
-<p><strong>Is it safe?</strong><br>Yes! ArcticBlast uses natural ingredients and is FDA-compliant.</p>
+      <p><strong>Is it safe?</strong><br>Yes! ArcticBlast uses natural ingredients and is FDA-compliant.</p>
       <p><strong>How do I use it?</strong><br>Just apply a few drops to the affected area up to 3x a day.</p>
-      <p><strong>Is it available worldwide?</strong><br>Yes, it ships internationally.</p>
+<p><strong>Is it available worldwide?</strong><br>Yes, it ships internationally.</p>
     </div>
 
     <footer>
@@ -135,21 +136,25 @@ color: #FFA733;
     // Countdown
     let time = 300;
     const countdownEl = document.getElementById('countdown');
-    setInterval(() => {
+    const updateCountdown = () => {
       const minutes = Math.floor(time / 60);
       const seconds = time % 60;
-      countdownEl.textContent = `minutes:{seconds < 10 ? '0' : ''}${seconds}`;
+      countdownEl.textContent = `minutes:{seconds < 10 ? '0' + seconds : seconds}`;
       if (time > 0) time--;
-    }, 1000);
+    };
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
 
     // People counter
     const peopleEl = document.getElementById('peopleCount');
     let people = 120 + Math.floor(Math.random() * 10);
-    setInterval(() => {
+    const updatePeople = () => {
       const variation = Math.floor(Math.random() * 3);
       people += (Math.random() > 0.5 ? 1 : -1) * variation;
       peopleEl.textContent = people;
-    }, 3000);
+    };
+    setInterval(updatePeople, 3000);
+    updatePeople();
   </script>
 </body>
 </html>
